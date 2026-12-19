@@ -4,8 +4,7 @@ package com.vasanth.learntrack.entity;
 import com.vasanth.learntrack.enums.Specialization;
 import com.vasanth.learntrack.interfaces.Searchable;
 
-public class Doctor extends Person implements Searchable {
-
+public class Doctor extends Person implements Searchable, Cloneable {
     private Specialization specialization;
     private double consultationFee;
     private int experienceYears;
@@ -47,5 +46,14 @@ public class Doctor extends Person implements Searchable {
                 ", consultationFee=" + consultationFee +
                 ", experienceYears=" + experienceYears +
                 '}';
+    }
+
+    @Override
+    public Doctor clone() {
+        try {
+            return (Doctor) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
 }

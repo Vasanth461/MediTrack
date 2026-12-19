@@ -1,5 +1,6 @@
 package com.vasanth.learntrack.entity;
 
+import com.vasanth.learntrack.interfaces.BillingStrategy;
 import com.vasanth.learntrack.interfaces.Payable;
 
 public class Bill implements Payable {
@@ -11,6 +12,7 @@ public class Bill implements Payable {
     private double tax;
     private double totalAmount;
     private boolean paid;
+    private BillingStrategy billingStrategy;
 
     public Bill(int id, Patient patient, Appointment appointment,
                 double consultationFee, double tax) {
@@ -91,4 +93,21 @@ public class Bill implements Payable {
         System.out.println("Payment Status: " + (paid ? "PAID" : "UNPAID"));
         System.out.println("---------------------------");
     }
+
+    public Bill(int id, Patient patient, Appointment appointment,
+                double consultationFee, BillingStrategy billingStrategy) {
+
+        this.id = id;
+        this.patient = patient;
+        this.appointment = appointment;
+        this.consultationFee = consultationFee;
+        this.billingStrategy = billingStrategy;
+
+        double discount = billingStrategy.calculateDiscount(consultationFee);
+        double taxableAmount = consultationFee - discount;
+
+        this.tax = billingStrategy.calculateTax(taxableAmount);
+        this.totalAmount = taxableAmount + this.tax;
+    }
+
 }

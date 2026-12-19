@@ -1,26 +1,16 @@
 package com.vasanth.learntrack.entity;
 
-public class Person {
-    private int id;
-    private String name;
+public class Person extends MedicalEntity {
+
     private int age;
     private String gender;
     private String phoneNumber;
 
     public Person(int id, String name, int age, String gender, String phoneNumber) {
-        this.id = id;
-        this.name = name;
+        super(id, name);
         this.age = age;
         this.gender = gender;
         this.phoneNumber = phoneNumber;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
     }
 
     public int getAge() {
@@ -33,5 +23,13 @@ public class Person {
 
     public String getPhoneNumber() {
         return phoneNumber;
+    }
+
+    @Override
+    public void displayDetails() {
+        printEntityInfo();
+        System.out.println("Age: " + age);
+        System.out.println("Gender: " + gender);
+        System.out.println("Phone: " + phoneNumber);
     }
 }
